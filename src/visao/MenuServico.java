@@ -1,0 +1,113 @@
+package visao;
+
+import dao.ServicoDAO;
+import modelo.Servico;
+
+import java.sql.SQLException;
+import java.util.List;
+
+public class MenuServico extends MenuCrud {
+
+    private final ServicoDAO dao = new ServicoDAO();
+
+    @Override
+    protected String titulo() {
+        return "Serviços";
+    }
+
+    @Override
+    protected void cadastrar() throws SQLException {
+        String nome = Entrada.lerTextoObrigatorio("Nome do serviço: ");
+        String categoria = Entrada.lerTextoObrigatorio("Categoria: ");
+        int duracaoMinutos = Entrada.lerInteiro("Duração em minutos: ");
+        double valor = Entrada.lerDouble("Valor do serviço: ");
+
+        Servico servico = new Servico();
+        servico.setNome(nome);
+        servico.setCategoria(categoria);
+        servico.setDuracaoMinutos(duracaoMinutos);
+        servico.setValor(valor);
+
+        dao.inserir(servico);
+        System.out.println("Serviço cadastrado com sucesso.");
+    }
+
+    @Override
+    protected void listar() throws SQLException {
+        List<Servico> servicos = dao.listarTodos();
+        if (servicos.isEmpty()) {
+            System.out.println("Nenhum serviço cadastrado.");
+            return;
+        }
+
+        for (Servico s : servicos) {
+            System.out.println(s);
+        }
+
+        System.out.println("Total: " + servicos.size());
+    }
+
+    @Override
+    protected void buscar() throws SQLException {
+        int id = Entrada.lerInteiro("Id do serviço: ");
+        Servico servico = dao.buscarPorId(id);
+        if (servico == null) {
+            System.out.println("Nenhum serviço encontrado com o id " + id + ".");
+        } else {
+            System.out.println(servico);
+        }
+    }
+
+    @Override
+    protected void alterar() throws SQLException {
+        listar();
+        int id = Entrada.lerInteiro("Id do serviço a alterar: ");
+        Servico servico = dao.buscarPorId(id);
+        if (servico == null) {
+            System.out.println("Nenhum serviço encontrado com o id " + id + ".");
+            return;
+        }
+
+        System.out.println("Enter mantém o valor atual.");
+        servico.setNome(
+            Entrada.lerTextoOuManter("Nome", servico.getNome())
+        );
+
+        servico.setCategoria( 
+            Entrada.lerTextoOuManter("Categoria", servico.getCategoria())
+        );
+
+        servico.setDuracaoMinutos(
+            Entrada.lerInteiroOuManter("Duração em minutos", servico.getDuracaoMinutos())
+        );
+
+        servico.setValor(
+            Entrada.lerDoubleOuManter("Valor", servico.getValor())
+        );
+
+        dao.atualizar(servico);
+
+        System.out.println("Serviço alterado com sucesso.");
+    }
+
+    @Override
+    protected void excluir() throws SQLException {
+        listar();
+        int id = Entrada.lerInteiro("Id do serviço a excluir: ");
+        
+        Servico servico = dao.buscarPorId(id);
+
+        if (servico == null) {
+            System.out.println("Nenhum serviço encontrado com o id " + id + ".");
+            return;
+        }
+
+        System.out.println(servico);
+        if (Entrada.confirmar("Tem certeza que deseja excluir?")) {
+            dao.excluir(id);
+            System.out.println("Serviço excluído com sucesso.");
+        } else {
+            System.out.println("Exclusão cancelada.");
+        }
+    }
+}
