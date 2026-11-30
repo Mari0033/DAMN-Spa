@@ -12,7 +12,7 @@ public class RelatorioSessao implements Relatorio {
 
     @Override
     public String getTitulo() {
-        return "Relatório de todas as sessões cadastradas";
+        return "Sessões cadastradas";
     }
 
     @Override
@@ -35,7 +35,7 @@ public class RelatorioSessao implements Relatorio {
             if (s.isPago()) {
                 formaPag = s.getPagamento().getForma();
             }
-            System.out.printf("%d | %s | %s | %s | %s | R$ %.2f%n - %s",
+            System.out.printf("%d | %s | %s | %s | %s | R$ %.2f - %s %n",
                     s.getId(),
                     s.getCliente().getNome(),
                     s.getFuncionario().getNome(),

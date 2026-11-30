@@ -18,6 +18,6 @@ public class Sala {
     }
 
     public String toString() {
-        return "Sala Nº: " + numero;
+        return "Sala Nº " + numero;
     }
 }

@@ -7,6 +7,7 @@ import java.util.Set;
 
 public class Sessao {
     public static final DateTimeFormatter FORMATO_DATA_HORA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+    
 
     private int id;
     private Cliente cliente;
@@ -18,7 +19,7 @@ public class Sessao {
 
     public Sessao() {}
 
-    public Sessao(Cliente cliente, Funcionario funcionario, Servico servico, Sala sala, LocalDateTime datahora) {
+    public Sessao(Cliente cliente, Funcionario funcionario, Servico servico, Sala sala, LocalDateTime dataHora) {
         this.cliente = cliente;
         this.funcionario = funcionario;
         this.sala = sala;
@@ -72,21 +73,10 @@ public class Sessao {
     }
 
     public void setDataHora(LocalDateTime dataHora) {
-        Set<LocalTime> horariosPermitidos = Set.of(
-            LocalTime.of(7, 0),
-            LocalTime.of(8, 30),
-            LocalTime.of(10, 0),
-            LocalTime.of(11, 30),
-            LocalTime.of(13, 0),
-            LocalTime.of(14, 30),
-            LocalTime.of(16, 0),
-            LocalTime.of(17, 30),
-            LocalTime.of(19, 0),
-            LocalTime.of(20, 30));
-    
-        if (horariosPermitidos.contains(dataHora.toLocalTime())) {
-            this.dataHora = dataHora;
+        if (!horarioValido(dataHora)) {
+            throw new IllegalArgumentException("Hora inválida! Os horários permitidos são: 07:00, 08:30, 10:00, 11:30, 13:00, 14:30, 16:00, 17:30, 19:00 e 20:30.");
         }
+        this.dataHora = dataHora;
     }
 
     public Pagamento getPagamento() {
@@ -98,15 +88,34 @@ public class Sessao {
     }
 
     public String toString() {
-        return "#" + id + " - " + dataHora.format(FORMATO_DATA_HORA) 
+        String sessao = "#" + id + " - " + dataHora.format(FORMATO_DATA_HORA) 
         + " | " + servico.getNome() + " (" + servico.getCategoria() + ")"
         + " | Cliente: " + cliente.getNome() 
         + " | Profissional: " + funcionario.getNome() 
         + " | Sala: " + sala.getNumero()
-        + " | R$ " + String.format("%.2f", servico.getValor()) + ", Forma: " + pagamento.getForma();
+        + " | R$ " + String.format("%.2f", servico.getValor()) + ", Forma: ";
+        
+        if (!isPago()) {
+            sessao += "Em aberto";
+        } else {
+            sessao += pagamento.getForma();
+        }
+        return sessao;
     }
 
     public boolean isPago() {
         return this.pagamento != null;
+    }
+
+    public static boolean horarioValido(LocalDateTime dataHora) {
+        if (dataHora == null) {
+            return false;
+        }
+        Set<LocalTime> horariosPermitidos = Set.of(
+            LocalTime.of(7, 0), LocalTime.of(8, 30), LocalTime.of(10, 0),
+            LocalTime.of(11, 30), LocalTime.of(13, 0), LocalTime.of(14, 30),
+            LocalTime.of(16, 0), LocalTime.of(17, 30), LocalTime.of(19, 0), LocalTime.of(20, 30)
+        );
+        return horariosPermitidos.contains(dataHora.toLocalTime());
     }
 }

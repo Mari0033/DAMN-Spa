@@ -14,8 +14,8 @@ import java.util.List;
 
 public class FuncionarioDAO {
 
- static final String COLUNAS = "f.id_funcionario AS id_funcionario, f.nome AS nome, "
-            + "f.telefone AS telefone, f.cargo";
+ static final String COLUNAS = "f.id_funcionario, f.nome, "
+            + "f.telefone, f.cargo";
 
              private static final String SELECT_BASE = "SELECT " + COLUNAS + " FROM funcionario f";
 
@@ -43,7 +43,7 @@ public class FuncionarioDAO {
     }
             
     public List<Funcionario> listarTodos() throws SQLException {
-        String sql = SELECT_BASE + " ORDER BY f.nome";
+        String sql = SELECT_BASE + " ORDER BY f.id_funcionario";
         List<Funcionario> lista = new ArrayList<>();
         try (Connection con = ConexaoBD.getConexao();
              PreparedStatement ps = con.prepareStatement(sql);

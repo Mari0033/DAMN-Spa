@@ -16,6 +16,11 @@ public class MenuSala extends MenuCrud {
     }
 
     @Override
+    protected String identificador() {
+        return "número";
+    }
+
+    @Override
     protected void cadastrar() throws SQLException {
         int numero = Entrada.lerInteiro("Número da sala: ");
 
@@ -40,7 +45,7 @@ public class MenuSala extends MenuCrud {
         }
 
         for (Sala s : salas) {
-            System.out.println("Número da sala: " + s.getNumero());
+            System.out.println("Sala Nº " + s.getNumero());
         }
 
         System.out.println("Total: " + salas.size());
@@ -55,7 +60,7 @@ public class MenuSala extends MenuCrud {
         if (sala == null) {
             System.out.println("Nenhuma sala encontrada com o número " + numero + ".");
         } else {
-            System.out.println("Número da sala: " + sala.getNumero());
+            System.out.println("Sala " + sala.getNumero());
         }
     }
 

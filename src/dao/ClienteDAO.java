@@ -34,7 +34,7 @@ public class ClienteDAO {
     }
             
     public List<Cliente> listarTodos() throws SQLException {
-        String sql = SELECT_BASE + " ORDER BY nome";
+        String sql = SELECT_BASE + " ORDER BY id_cliente";
         List<Cliente> lista = new ArrayList<>();
         try (Connection con = ConexaoBD.getConexao();
              PreparedStatement ps = con.prepareStatement(sql);

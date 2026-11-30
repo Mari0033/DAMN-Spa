@@ -15,13 +15,13 @@ import java.util.List;
 public class ServicoDAO {
     private FuncionarioDAO funcionarioDAO = new FuncionarioDAO();
 
-    static final String COLUNAS = "s.id_servico AS id, s.nome_servico AS nome, "
+    static final String COLUNAS = "s.id_servico, s.nome_servico, "
             + "s.categoria, s.duracao_em_minutos, s.valor";
 
     private static final String SELECT_BASE = "SELECT " + COLUNAS + " FROM servico s";
 
     public void inserir(Servico servico) throws SQLException {
-        String sql = "INSERT INTO servico (nome, categoria, duracao_em_minutos, valor) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO servico (nome_servico, categoria, duracao_em_minutos, valor) VALUES (?, ?, ?, ?)";
        try (Connection con = ConexaoBD.getConexao();
          PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
            ps.setString(1, servico.getNome());
@@ -46,7 +46,7 @@ public class ServicoDAO {
     
 
     public List<Servico> listarTodos() throws SQLException {
-        String sql = SELECT_BASE + " ORDER BY s.nome";
+        String sql = SELECT_BASE + " ORDER BY s.id_servico";
         List<Servico> lista = new ArrayList<>();
         try (Connection con = ConexaoBD.getConexao();
              PreparedStatement ps = con.prepareStatement(sql);
@@ -74,7 +74,7 @@ public class ServicoDAO {
     }
 
     public boolean atualizar(Servico servico) throws SQLException {
-        String sql = "UPDATE servico SET nome = ?, categoria = ?,  duracao_em_minutos = ?, valor = ? WHERE id_servico = ?";
+        String sql = "UPDATE servico SET nome_servico = ?, categoria = ?,  duracao_em_minutos = ?, valor = ? WHERE id_servico = ?";
         try (Connection con = ConexaoBD.getConexao();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, servico.getNome());

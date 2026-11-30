@@ -42,6 +42,7 @@ public class MenuSessao extends MenuCrud {
 
         if (!funcionarioDAO.verificarHabilitacao(func.getId(), serv.getId())) {
             System.out.println("Erro: O funcionário " + func.getNome() + " não é habilitado para realizar " + serv.getNome());
+            System.out.println("Cadastro cancelado.");
             return;
         }
 
@@ -51,6 +52,10 @@ public class MenuSessao extends MenuCrud {
             return;
         }
         LocalDateTime dataHora = Entrada.lerDataHora("Data e hora (dd/mm/aaaa hh:mm): ");
+        if (!Sessao.horarioValido(dataHora)) {
+            System.out.println("Data ou hora inválida (Os horários permitidos são: 07:00, 08:30, 10:00, 11:30, 13:00, 14:30, 16:00, 17:30, 19:00 e 20:30). Cadastro cancelado.");
+            return;
+        }
         
         Sessao sessao = new Sessao(cliente, func, serv, sala, dataHora);
 
@@ -99,7 +104,12 @@ public class MenuSessao extends MenuCrud {
             return;
         }
         System.out.println("Enter mantém o valor atual.");
-        sessao.setDataHora(Entrada.lerDataHoraOuManter("Data e hora", sessao.getDataHora()));
+
+        LocalDateTime novaDataHora = Entrada.lerDataHoraOuManter("Trocar data e hora? Atual:", sessao.getDataHora());
+        if (!Sessao.horarioValido(novaDataHora)) {
+            System.out.println("Data ou hora inválida (Os horários permitidos são: 07:00, 08:30, 10:00, 11:30, 13:00, 14:30, 16:00, 17:30, 19:00 e 20:30). Cadastro cancelado.");
+            return;
+        }
 
         if (Entrada.confirmar("Trocar o cliente (atual: " + sessao.getCliente().getNome() + ")?")) {
             Cliente novo = Selecao.escolherCliente();
@@ -119,7 +129,7 @@ public class MenuSessao extends MenuCrud {
                 sessao.setServico(novo);
             }
         }
-        if (Entrada.confirmar("Trocar a sala (atual: nº" + sessao.getSala().getNumero() + ")?")) {
+        if (Entrada.confirmar("Trocar a sala (atual: Nº" + sessao.getSala().getNumero() + ")?")) {
             Sala nova = Selecao.escolherSala();
             if (nova != null) {
                 sessao.setSala(nova);

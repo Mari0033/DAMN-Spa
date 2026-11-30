@@ -16,7 +16,8 @@ public class RelatorioFaturamento implements Relatorio {
 
     @Override
     public void gerar() throws SQLException {
-        System.out.println("\nFuncionario            | Sessões       | Faturado");
+        System.out.println("\nFuncionário            | Sessões            | Faturado");
+        System.out.println("----------------------------------------------------------");
         for (ResumoFuncionario r : dao.resumoPorFuncionario()) {
             System.out.println(r);
         }

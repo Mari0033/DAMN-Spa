@@ -94,6 +94,7 @@ public class PagamentoDAO {
     private Pagamento montarPagamento(ResultSet rs) throws SQLException {
 
         Pagamento pagamento = new Pagamento();
+        pagamento.setIdSessao(rs.getInt("id_sessao"));
         pagamento.setForma(rs.getString("forma"));
 
         return pagamento;

@@ -9,11 +9,15 @@ public abstract class MenuCrud extends MenuBase {
     protected abstract void alterar() throws SQLException;
     protected abstract void excluir() throws SQLException;
 
+    protected String identificador() {
+        return "id";
+    }
+
     @Override
     protected void mostrarOpcoes() {
         System.out.println("1 - Cadastrar");
         System.out.println("2 - Listar todos");
-        System.out.println("3 - Buscar por id");
+        System.out.println("3 - Buscar por " + identificador());
         System.out.println("4 - Alterar");
         System.out.println("5 - Excluir");
     }
@@ -29,6 +33,8 @@ public abstract class MenuCrud extends MenuBase {
                 case 5 -> excluir();
                 default -> System.out.println("Opção inválida.");
             }
+        } catch (IllegalArgumentException e) {
+            System.out.println("Erro: " + e.getMessage());
         } catch (SQLException e) {
             if (opcao == 5 && violouRestricao(e)) {
                 System.out.println("Não é possível excluir: existem registros ligados a este "

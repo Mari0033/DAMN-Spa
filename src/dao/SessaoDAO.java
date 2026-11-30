@@ -81,7 +81,7 @@ public class SessaoDAO {
         List<Sessao> sessoes = new ArrayList<>();
 
         String sql = SELECT_BASE +
-            "ORDER BY s.data_sessao, s.horario";
+            "ORDER BY s.id_sessao";
 
         try (Connection conexao = ConexaoBD.getConexao();
              PreparedStatement stmt = conexao.prepareStatement(sql);
@@ -231,12 +231,14 @@ public class SessaoDAO {
         public List<ResumoFuncionario> resumoPorFuncionario() throws SQLException {
             String sql = "SELECT " + FuncionarioDAO.COLUNAS + ", "
             + "COUNT(s.id_sessao) AS quantidade, "
-            + "COALESCE(SUM(sv.valor), 0) AS total "
+            + "COALESCE(SUM(CASE WHEN p.id_sessao IS NOT NULL THEN sv.valor ELSE 0 END), 0) AS total "
             + "FROM funcionario f "
             + "LEFT JOIN sessao s ON s.id_funcionario = f.id_funcionario "
             + "LEFT JOIN servico sv ON sv.id_servico = s.id_servico "
+            + "LEFT JOIN pagamento p ON p.id_sessao = s.id_sessao "
             + "GROUP BY f.id_funcionario, f.nome, f.telefone, f.cargo "
             + "ORDER BY total DESC";
+
             List<ResumoFuncionario> lista = new ArrayList<>();
             try (Connection con = ConexaoBD.getConexao();
             PreparedStatement ps = con.prepareStatement(sql);
@@ -291,7 +293,7 @@ public class SessaoDAO {
             ResultSet rs = ps.executeQuery()) {
                 int pos = 1;
                 while (rs.next()) {
-                    lista.add(pos++ + "º - " + rs.getString("nome") + " | Total de sessões: " + rs.getInt("quantidade"));
+                    lista.add(pos++ + "º - " + rs.getString("nome_servico") + " | Total de sessões: " + rs.getInt("quantidade"));
                 }
             }
             return lista;

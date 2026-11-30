@@ -9,7 +9,8 @@ public class MenuPrincipal extends MenuBase {
         new MenuFuncionario(),
         new MenuServico(),
         new MenuSessao(),
-        new MenuPagamento()
+        new MenuPagamento(),
+        new MenuRelatorios()
     };
 
     @Override

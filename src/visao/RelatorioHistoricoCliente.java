@@ -23,14 +23,10 @@ public class RelatorioHistoricoCliente implements Relatorio {
             return;
         }
         List<Sessao> sessoes = dao.listarPorCliente(cliente.getId());
-        System.out.println("\nHistórico de " + cliente.getNome());
+        System.out.println("\n~Histórico de " + cliente.getNome() + "~");
         if (sessoes.isEmpty()) {
             System.out.println("Nenhuma sessão registrada.");
             return;
-        }
-        System.out.println("Serviços já agendados: ");
-        for (Sessao s : sessoes) {
-            System.out.println(s.getServico().getNome());
         }
 
         double total = 0;

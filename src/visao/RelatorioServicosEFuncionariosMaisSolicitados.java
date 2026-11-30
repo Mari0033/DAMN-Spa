@@ -11,7 +11,7 @@ public class RelatorioServicosEFuncionariosMaisSolicitados implements Relatorio 
 
     @Override
     public String getTitulo() {
-        return "Relatório de serviços e funcionários mais solicitados";
+        return "Serviços e funcionários mais solicitados";
     }
 
     @Override
