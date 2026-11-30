@@ -1,13 +1,14 @@
 package visao;
 
 import dao.PagamentoDAO;
+import dao.SessaoDAO;
 import modelo.Pagamento;
 
 import java.sql.SQLException;
 import java.util.List;
 
 public class MenuPagamento extends MenuCrud {
-
+    private final SessaoDAO sessaoDAO = new SessaoDAO();
     private final PagamentoDAO dao = new PagamentoDAO();
 
     @Override
@@ -18,6 +19,11 @@ public class MenuPagamento extends MenuCrud {
     @Override
     protected void cadastrar() throws SQLException {
         int idSessao = Entrada.lerInteiro("Id da sessão: ");
+
+        if (sessaoDAO.buscarPorId(idSessao) == null) {
+            System.out.println("Nenhuma sessão encontrada com o id " + idSessao + ".");
+            return;
+        }
 
         if (dao.buscarPorId(idSessao) != null) {
             System.out.println("Já existe um pagamento cadastrado para essa sessão.");
@@ -33,7 +39,7 @@ public class MenuPagamento extends MenuCrud {
 
         Pagamento pagamento = new Pagamento(forma);
 
-        dao.inserir(idSessao, pagamento);
+        dao.inserir(idSessao, pagamento.getForma());
         System.out.println("Pagamento cadastrado com sucesso.");
     }
 
@@ -47,7 +53,7 @@ public class MenuPagamento extends MenuCrud {
         }
 
         for (Pagamento p : pagamentos) {
-            System.out.println("Forma de pagamento: " + p.getForma());
+            System.out.println("Sessão #" + p.getIdSessao() + " | Forma de pagamento: " + p.getForma());
         }
 
         System.out.println("Total: " + pagamentos.size());
@@ -68,6 +74,7 @@ public class MenuPagamento extends MenuCrud {
 
     @Override
     protected void alterar() throws SQLException {
+        listar();
         int idSessao = Entrada.lerInteiro("Id da sessão do pagamento: ");
 
         Pagamento pagamento = dao.buscarPorId(idSessao);
@@ -88,12 +95,13 @@ public class MenuPagamento extends MenuCrud {
 
         pagamento.setForma(forma);
 
-        dao.atualizar(idSessao, pagamento);
+        dao.atualizar(idSessao, forma);
         System.out.println("Pagamento alterado com sucesso.");
     }
 
     @Override
     protected void excluir() throws SQLException {
+        listar();
         int idSessao = Entrada.lerInteiro("Id da sessão do pagamento: ");
 
         Pagamento pagamento = dao.buscarPorId(idSessao);
