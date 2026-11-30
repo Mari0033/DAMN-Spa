@@ -29,7 +29,7 @@ public class SessaoDAO {
         "c.id_cliente, c.nome AS nome_cliente, c.telefone AS telefone_cliente, " +
         "f.id_funcionario, f.nome AS nome_funcionario, " +
         "f.telefone AS telefone_funcionario, f.cargo, " +
-        "sv.id_servico, sv.nome AS nome_servico, sv.categoria, " +
+        "sv.id_servico, sv.nome_servico, sv.categoria, " +
         "sv.duracao_em_minutos, sv.valor " +
         "FROM sessao s " +
         "INNER JOIN cliente c ON s.id_cliente = c.id_cliente " +
@@ -277,11 +277,11 @@ public class SessaoDAO {
         }
 
         public List<String> listarServicosMaisSolicitados() throws SQLException {
-            String sql = "SELECT sv.nome, "
+            String sql = "SELECT sv.nome_servico, "
             + "COUNT(s.id_sessao) AS quantidade "
             + "FROM servico sv "
             + "LEFT JOIN sessao s ON s.id_servico = sv.id_servico "
-            + "GROUP BY sv.id_servico, sv.nome "
+            + "GROUP BY sv.id_servico, sv.nome_servico "
             + "ORDER BY quantidade DESC "
             + "LIMIT 3";
 

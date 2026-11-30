@@ -15,7 +15,7 @@ import java.util.List;
 public class ServicoDAO {
     private FuncionarioDAO funcionarioDAO = new FuncionarioDAO();
 
-    static final String COLUNAS = "s.id_servico AS servico_id, s.nome AS servico_nome, "
+    static final String COLUNAS = "s.id_servico AS id, s.nome_servico AS nome, "
             + "s.categoria, s.duracao_em_minutos, s.valor";
 
     private static final String SELECT_BASE = "SELECT " + COLUNAS + " FROM servico s";
@@ -108,8 +108,8 @@ public class ServicoDAO {
 
     static Servico montarServico(ResultSet rs) throws SQLException {
         Servico servico = new Servico();
-        servico.setId(rs.getInt("servico_id"));
-        servico.setNome(rs.getString("servico_nome"));
+        servico.setId(rs.getInt("id_servico"));
+        servico.setNome(rs.getString("nome_servico"));
         servico.setCategoria(rs.getString("categoria"));
         servico.setDuracaoMinutos(rs.getInt("duracao_em_minutos"));
         servico.setValor(rs.getDouble("valor"));

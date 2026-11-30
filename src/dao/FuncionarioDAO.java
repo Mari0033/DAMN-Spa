@@ -168,7 +168,7 @@ public class FuncionarioDAO {
                     Servico s = new Servico();
                 
                     s.setId(rs.getInt("id_servico"));
-                    s.setNome(rs.getString("nome"));
+                    s.setNome(rs.getString("nome_servico"));
                     s.setCategoria(rs.getString("categoria"));
                     s.setValor(rs.getDouble("valor"));
                     s.setDuracaoMinutos(rs.getInt("duracao_em_minutos"));
