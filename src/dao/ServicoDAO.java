@@ -12,7 +12,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ServicoDAO {
+public class ServicoDAO implements DAO<Servico>{
     private FuncionarioDAO funcionarioDAO = new FuncionarioDAO();
 
     static final String COLUNAS = "s.id_servico, s.nome_servico, "
@@ -20,7 +20,7 @@ public class ServicoDAO {
 
     private static final String SELECT_BASE = "SELECT " + COLUNAS + " FROM servico s";
 
-    public void inserir(Servico servico) throws SQLException {
+    public boolean inserir(Servico servico) throws SQLException {
         String sql = "INSERT INTO servico (nome_servico, categoria, duracao_em_minutos, valor) VALUES (?, ?, ?, ?)";
        try (Connection con = ConexaoBD.getConexao();
          PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -41,6 +41,7 @@ public class ServicoDAO {
                     funcionarioDAO.adicionarHabilitacao(f.getId(), servico.getId());
                 }
             }
+            return ps.executeUpdate() > 0;
         }
     }
     

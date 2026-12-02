@@ -17,11 +17,11 @@ public class SalaDAO {
         String sql = "INSERT INTO sala (numero_sala) VALUES (?)";
 
         try (Connection conexao = ConexaoBD.getConexao();
-             PreparedStatement stmt = conexao.prepareStatement(sql)) {
+             PreparedStatement ps = conexao.prepareStatement(sql)) {
 
-            stmt.setInt(1, sala.getNumero());
+            ps.setInt(1, sala.getNumero());
 
-            return stmt.executeUpdate() > 0;
+            return ps.executeUpdate() > 0;
         }
     }
 

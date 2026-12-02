@@ -11,12 +11,13 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ClienteDAO {
+public class ClienteDAO implements DAO<Cliente> {
 
     private static final String COLUNAS = "id_cliente, nome, telefone";
     private static final String SELECT_BASE = "SELECT " + COLUNAS + " FROM cliente";
 
-    public void inserir(Cliente cliente) throws SQLException {
+    @Override
+    public boolean inserir(Cliente cliente) throws SQLException {
         String sql = "INSERT INTO cliente (nome, telefone) VALUES (?, ?)";
         try (Connection con = ConexaoBD.getConexao();
              PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -30,9 +31,11 @@ public class ClienteDAO {
                     cliente.setId(rs.getInt(1));
                 }
             }
+            return ps.executeUpdate() > 0;
         }
     }
             
+    @Override
     public List<Cliente> listarTodos() throws SQLException {
         String sql = SELECT_BASE + " ORDER BY id_cliente";
         List<Cliente> lista = new ArrayList<>();
@@ -46,6 +49,7 @@ public class ClienteDAO {
         return lista;
     }
 
+    @Override
     public Cliente buscarPorId(int id) throws SQLException {
         String sql = SELECT_BASE + " WHERE id_cliente = ?";
         try (Connection con = ConexaoBD.getConexao();
@@ -60,6 +64,7 @@ public class ClienteDAO {
         return null;
     }
 
+    @Override
     public boolean atualizar(Cliente cliente) throws SQLException {
         String sql = "UPDATE cliente SET nome = ?, telefone = ? WHERE id_cliente = ?";
         try (Connection con = ConexaoBD.getConexao();
@@ -73,6 +78,7 @@ public class ClienteDAO {
         }
     }
 
+    @Override
     public boolean excluir(int id) throws SQLException {
         String sql = "DELETE FROM cliente WHERE id_cliente = ?";
         try (Connection con = ConexaoBD.getConexao();

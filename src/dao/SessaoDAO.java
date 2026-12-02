@@ -20,7 +20,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SessaoDAO {
+public class SessaoDAO implements DAO<Sessao>{
     private FuncionarioDAO funcionarioDAO = new FuncionarioDAO();
     private PagamentoDAO pagamentoDAO = new PagamentoDAO();
 
@@ -37,6 +37,7 @@ public class SessaoDAO {
         "LEFT JOIN pagamento p ON s.id_sessao = p.id_sessao " +
         "INNER JOIN servico sv ON s.id_servico = sv.id_servico ";
 
+    @Override
     public boolean inserir(Sessao sessao) throws SQLException {
         int idFunc = sessao.getFuncionario().getId();
         int idServ = sessao.getServico().getId();
@@ -77,6 +78,7 @@ public class SessaoDAO {
         }
     }
 
+    @Override
     public List<Sessao> listarTodos() throws SQLException {
         List<Sessao> sessoes = new ArrayList<>();
 
@@ -110,6 +112,7 @@ public class SessaoDAO {
         return lista;
     }
 
+    @Override
     public Sessao buscarPorId(int id) throws SQLException {
         String sql = SELECT_BASE +
             "WHERE s.id_sessao = ?";
@@ -130,6 +133,7 @@ public class SessaoDAO {
         return null;
     }
 
+    @Override
     public boolean atualizar(Sessao sessao) throws SQLException {
         int idFunc = sessao.getFuncionario().getId();
         int idServ = sessao.getServico().getId();
@@ -168,6 +172,7 @@ public class SessaoDAO {
         }
     }
 
+    @Override
     public boolean excluir(int id) throws SQLException {
         pagamentoDAO.excluir(id);
 

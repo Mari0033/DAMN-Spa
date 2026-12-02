@@ -10,10 +10,9 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PagamentoDAO {
+public class PagamentoDAO{
 
     public boolean inserir(int idSessao, String forma) throws SQLException {
-
         String sql = "INSERT INTO pagamento (id_sessao, forma) VALUES (?, ?)";
 
         try (Connection conexao = ConexaoBD.getConexao();
@@ -65,7 +64,6 @@ public class PagamentoDAO {
     }
 
     public boolean atualizar(int idSessao, String forma) throws SQLException {
-
         String sql = "UPDATE pagamento SET forma = ? WHERE id_sessao = ?";
 
         try (Connection conexao = ConexaoBD.getConexao();

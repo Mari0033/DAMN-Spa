@@ -12,17 +12,18 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class FuncionarioDAO {
+public class FuncionarioDAO implements DAO<Funcionario>{
 
  static final String COLUNAS = "f.id_funcionario, f.nome, "
             + "f.telefone, f.cargo";
 
     private static final String SELECT_BASE = "SELECT " + COLUNAS + " FROM funcionario f";
 
-    public void inserir(Funcionario func) throws SQLException {
+    @Override
+    public boolean inserir(Funcionario func) throws SQLException {
         String sql = "INSERT INTO funcionario (nome, telefone, cargo) VALUES (?, ?, ?)";
         try (Connection con = ConexaoBD.getConexao();
-             PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, func.getNome());
             ps.setString(2, func.getTelefone());
             ps.setString(3, func.getCargo());
@@ -39,9 +40,11 @@ public class FuncionarioDAO {
                     adicionarHabilitacao(func.getId(), s.getId());
                 }
             }
+            return ps.executeUpdate() > 0;
         }
     }
-            
+    
+    @Override
     public List<Funcionario> listarTodos() throws SQLException {
         String sql = SELECT_BASE + " ORDER BY f.id_funcionario";
         List<Funcionario> lista = new ArrayList<>();
@@ -55,6 +58,7 @@ public class FuncionarioDAO {
         return lista;
     }
 
+    @Override
     public Funcionario buscarPorId(int id) throws SQLException {
         String sql = SELECT_BASE + " WHERE f.id_funcionario = ?";
         try (Connection con = ConexaoBD.getConexao();
@@ -69,6 +73,7 @@ public class FuncionarioDAO {
         return null;
     }
 
+    @Override
     public boolean atualizar(Funcionario func) throws SQLException {
         String sql = "UPDATE funcionario SET nome = ?, telefone = ?, cargo = ?  WHERE id_funcionario = ?";
         try (Connection con = ConexaoBD.getConexao();
@@ -82,6 +87,7 @@ public class FuncionarioDAO {
         }
     }
 
+    @Override
     public boolean excluir(int id) throws SQLException {
         removerTodasHabilitacoesDoFuncionario(id);
 
