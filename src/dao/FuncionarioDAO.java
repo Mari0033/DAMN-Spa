@@ -17,7 +17,7 @@ public class FuncionarioDAO {
  static final String COLUNAS = "f.id_funcionario, f.nome, "
             + "f.telefone, f.cargo";
 
-             private static final String SELECT_BASE = "SELECT " + COLUNAS + " FROM funcionario f";
+    private static final String SELECT_BASE = "SELECT " + COLUNAS + " FROM funcionario f";
 
     public void inserir(Funcionario func) throws SQLException {
         String sql = "INSERT INTO funcionario (nome, telefone, cargo) VALUES (?, ?, ?)";
@@ -78,15 +78,7 @@ public class FuncionarioDAO {
             ps.setString(3, func.getCargo());
             ps.setInt(4, func.getId());
 
-            boolean atualizado = ps.executeUpdate() > 0;
-
-            if (atualizado && func.getServicos() != null) {
-                removerTodasHabilitacoesDoFuncionario(func.getId());
-                for (Servico s : func.getServicos()) {
-                    adicionarHabilitacao(func.getId(), s.getId());
-                }
-            }
-            return atualizado;
+            return ps.executeUpdate() > 0;
         }
     }
 

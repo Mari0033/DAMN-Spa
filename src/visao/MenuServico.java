@@ -1,9 +1,11 @@
 package visao;
 
 import dao.ServicoDAO;
+import modelo.Funcionario;
 import modelo.Servico;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 public class MenuServico extends MenuCrud {
@@ -17,6 +19,7 @@ public class MenuServico extends MenuCrud {
 
     @Override
     protected void cadastrar() throws SQLException {
+
         String nome = Entrada.lerTextoObrigatorio("Nome do serviço: ");
         String categoria = Entrada.lerTextoObrigatorio("Categoria: ");
         int duracaoMinutos = Entrada.lerInteiro("Duração em minutos: ");
@@ -29,7 +32,7 @@ public class MenuServico extends MenuCrud {
         servico.setValor(valor);
 
         dao.inserir(servico);
-        System.out.println("Serviço cadastrado com sucesso.");
+        System.out.println("Serviço e habilitações cadastrados com sucesso.");
     }
 
     @Override
@@ -60,6 +63,7 @@ public class MenuServico extends MenuCrud {
 
     @Override
     protected void alterar() throws SQLException {
+
         System.out.println();
         listar();
         int id = Entrada.lerInteiro("Id do serviço a alterar: ");
@@ -110,6 +114,46 @@ public class MenuServico extends MenuCrud {
             System.out.println("Serviço excluído com sucesso.");
         } else {
             System.out.println("Exclusão cancelada.");
+        }
+    }
+
+    @Override
+    protected void mostrarOpcoes() {
+        super.mostrarOpcoes();
+        System.out.println("6 - Remover Habilitação");
+        System.out.println("7 - Buscar Funcionários Habilitados");
+    }
+
+    @Override
+    protected void tratarOpcao(int opcao) {
+        try {
+            switch (opcao) {
+                case 6 -> buscarHabilitados();
+                default -> super.tratarOpcao(opcao);
+            }
+        } catch (SQLException e) {
+            tratarErroBanco(e);
+        }
+    }
+
+    private void buscarHabilitados() throws SQLException {
+        System.out.println();
+        listar();
+        int idServ = Entrada.lerInteiro("Id do serviço: ");
+
+        if (dao.buscarPorId(idServ) == null) {
+            System.out.println("Nenhum serviço encontrado com o id " + idServ + ".");
+            return;
+        }
+        ArrayList<Funcionario> habilitados = ServicoDAO.buscarFuncionariosPorServico(idServ);
+
+        if (habilitados.isEmpty()) {
+            System.out.println("Nenhum funcionário habilitado para este serviço.");
+        } else {
+            System.out.println("\n--- Funcionários Habilitados ---");
+            for (Funcionario f : habilitados) {
+                System.out.println("[#" + f.getId() + "] " + f.getNome() + " - " + f.getCargo());
+            }
         }
     }
 }

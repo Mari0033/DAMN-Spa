@@ -96,7 +96,7 @@ public class Entrada {
         return linha;
     }
 
-            public static int lerInteiroOuManter(String campo, int atual) {
+    public static int lerInteiroOuManter(String campo, int atual) {
         while (true) {
             System.out.print(campo + " [" + atual + "]: ");
             String linha = TECLADO.nextLine().trim();

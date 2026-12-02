@@ -1,9 +1,12 @@
 package visao;
 
 import dao.FuncionarioDAO;
+import dao.ServicoDAO;
 import modelo.Funcionario;
+import modelo.Servico;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 public class MenuFuncionario extends MenuCrud {
@@ -89,4 +92,89 @@ public class MenuFuncionario extends MenuCrud {
             System.out.println("Exclusão cancelada.");
         }
     }
+
+    @Override
+    protected void mostrarOpcoes() {
+    super.mostrarOpcoes();
+    System.out.println("6 - Adicionar Habilitação");
+    System.out.println("7 - Remover Habilitação");
+    }
+
+    @Override
+    protected void tratarOpcao(int opcao) {
+        try {
+            switch (opcao) {
+                case 6 -> adicionarHabilitacao();
+                case 7 -> removerHabilitacao();
+                default -> super.tratarOpcao(opcao);
+            }
+        } catch (SQLException e) {
+            tratarErroBanco(e);
+        }
+    }
+
+    private void adicionarHabilitacao() throws SQLException {
+        System.out.println();
+        listar();
+        int idFunc = Entrada.lerInteiro("Id do funcionário: ");
+
+        if (dao.buscarPorId(idFunc) == null) {
+            System.out.println("Nenhum funcionário encontrado com o id #" + idFunc + ".");
+            return;
+        }
+
+        ServicoDAO servicoDAO = new ServicoDAO();
+        System.out.println("\n--- Serviços Disponíveis ---");
+        for (Servico s : servicoDAO.listarTodos()) {
+            System.out.println("[#" + s.getId() + "] " + s.getNome());
+        }
+
+        int idServ = Entrada.lerInteiro("Id do serviço para habilitar: ");
+        if (servicoDAO.buscarPorId(idServ) == null) {
+            System.out.println("Nenhum serviço encontrado com o id #" + idServ + ".");
+            return;
+        }
+
+        if (dao.verificarHabilitacao(idFunc, idServ)) {
+            System.out.println("Este funcionário já está habilitado para este serviço.");
+            return;
+        }
+
+        if (dao.adicionarHabilitacao(idFunc, idServ)) {
+            System.out.println("Habilitação adicionada com sucesso.");
+        }
+    }
+
+    private void removerHabilitacao() throws SQLException {
+        System.out.println();
+        listar();
+        int idServ = Entrada.lerInteiro("Id do serviço: ");
+
+        if (dao.buscarPorId(idServ) == null) {
+            System.out.println("Nenhum serviço encontrado com o id " + idServ + ".");
+            return;
+        }
+        ArrayList<Funcionario> habilitados = ServicoDAO.buscarFuncionariosPorServico(idServ);
+
+        if (habilitados.isEmpty()) {
+            System.out.println("Nenhum funcionário habilitado neste serviço.");
+            return;
+        }
+
+        System.out.println("\n--- Funcionários Habilitados neste Serviço ---");
+        for (Funcionario f : habilitados) {
+            System.out.println("[#" + f.getId() + "] " + f.getNome());
+        }
+
+        int idFunc = Entrada.lerInteiro("Id do funcionário para remover a habilitação: ");
+        FuncionarioDAO funcDAO = new FuncionarioDAO();
+
+        if (funcDAO.removerHabilitacao(idFunc, idServ)) {
+            System.out.println("Habilitação removida com sucesso.");
+        } else {
+            System.out.println("Habilitação não encontrada para tal funcionário.");
+        }
+    }
+
+
 }

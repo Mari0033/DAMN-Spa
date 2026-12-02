@@ -83,15 +83,7 @@ public class ServicoDAO {
             ps.setDouble(4, servico.getValor());
             ps.setInt(5, servico.getId());
             
-            boolean atualizado = ps.executeUpdate() > 0;
-            if (atualizado && servico.getFuncionarios() != null) {
-                removerTodasHabilitacoesDoServico(servico.getId());
-                for (Funcionario f : servico.getFuncionarios()) {
-                    funcionarioDAO.adicionarHabilitacao(f.getId(), servico.getId());
-                }
-            }
-            return atualizado;
-
+            return ps.executeUpdate() > 0;
             }
     }
 
