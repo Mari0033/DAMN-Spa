@@ -100,7 +100,7 @@ Não há SQL fora de `dao`, nem `Scanner`/`System.out` dentro de `dao`.
 
 ## Roteiro da demonstração
 
-1. Relatórios → 2: faturamento por veterinário.
+1. Relatórios → 3: faturamento por veterinário.
 2. Servico → Cadastrar e digitar uma letra no valor para mostrar o tratamento.
 3. Consultas → Cadastrar uma consulta para esse animal.
 4. Relatórios → 1: histórico do animal recém-cadastrado.

@@ -96,6 +96,7 @@ public class MenuSessao extends MenuCrud {
 
     @Override
     protected void alterar() throws SQLException {
+        System.out.println();
         listar();
         int id = Entrada.lerInteiro("Id da sessão a alterar: ");
         Sessao sessao = dao.buscarPorId(id);
@@ -159,6 +160,7 @@ public class MenuSessao extends MenuCrud {
 
     @Override
     protected void excluir() throws SQLException {
+        System.out.println();
         listar();
         int id = Entrada.lerInteiro("Id da sessão a excluir: ");
         Sessao sessao = dao.buscarPorId(id);

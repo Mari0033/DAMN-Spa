@@ -52,6 +52,7 @@ public class MenuFuncionario extends MenuCrud {
 
     @Override
     protected void alterar() throws SQLException {
+        System.out.println();
         listar();
         int id = Entrada.lerInteiro("Id do funcionário a alterar: ");
         Funcionario func = dao.buscarPorId(id);
@@ -71,6 +72,7 @@ public class MenuFuncionario extends MenuCrud {
 
     @Override
     protected void excluir() throws SQLException {
+        System.out.println();
         listar();
         int id = Entrada.lerInteiro("Id do funcionário a excluir: ");
         Funcionario func = dao.buscarPorId(id);

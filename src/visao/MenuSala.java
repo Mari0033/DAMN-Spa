@@ -66,6 +66,7 @@ public class MenuSala extends MenuCrud {
 
     @Override
     protected void alterar() throws SQLException {
+        System.out.println();
         listar();
 
         int numeroAntigo = Entrada.lerInteiro("Número da sala que deseja alterar: ");
@@ -86,6 +87,7 @@ public class MenuSala extends MenuCrud {
 
     @Override
     protected void excluir() throws SQLException {
+        System.out.println();
         listar();
 
         int numero = Entrada.lerInteiro("Número da sala que deseja excluir: ");

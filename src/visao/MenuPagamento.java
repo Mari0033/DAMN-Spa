@@ -74,6 +74,7 @@ public class MenuPagamento extends MenuCrud {
 
     @Override
     protected void alterar() throws SQLException {
+        System.out.println();
         listar();
         int idSessao = Entrada.lerInteiro("Id da sessão do pagamento: ");
 
@@ -101,6 +102,7 @@ public class MenuPagamento extends MenuCrud {
 
     @Override
     protected void excluir() throws SQLException {
+        System.out.println();
         listar();
         int idSessao = Entrada.lerInteiro("Id da sessão do pagamento: ");
 
