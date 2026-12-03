@@ -2,7 +2,6 @@ package visao;
 
 public class MenuPrincipal extends MenuBase {
 
-    // Vetor com todos os menus disponíveis no sistema.
     private final MenuBase[] menus = {
         new MenuCliente(),
         new MenuSala(),
