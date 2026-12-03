@@ -55,15 +55,14 @@ No cadastro de cliente e de sessao, o sistema mostra a lista de clientes / funci
 | Opção | O que faz                                            | SQL usado | Onde está |
 | 1     | Sessões cadastradas | `INNER JOIN` e `LEFT JOIN` de 5 tabelas + `ORDER BY` | `SessaoDAO.listarTodos`, `RelatorioSessao` |
 | 2     | Sessões e faturamento por funcionário | `LEFT JOIN` de 4 tabelas + `COUNT` + `SUM` (`CASE WHEN` / `COALESCE`) + `GROUP BY` + `ORDER BY` | `SessaoDAO.resumoPorFuncionario`, `RelatorioFaturamento` |
-| 3     | Histórico de sessões de cliente | `JOIN` + `LIKE` | `ClienteDAO.listarPorCliente`, `RelatorioHistoricoCliente` |
-| 4     | Serviços e funcionários mais solicitados | `JOIN` + `LIKE` | `SessaoDAO.listarFuncionariosMaisSolicitados`, `SessaoDAO.listarServicosMaisSolicitados`, `RelatorioServicosEFuncionariosMaisSolicitados` |
+| 3     | Histórico de sessões de um cliente | `INNER JOIN` e `LEFT JOIN` (5 tabelas) + `WHERE` + `ORDER BY` | `SessaoDAO.listarPorCliente`, `RelatorioHistoricoCliente` |
+| 4     | Serviços e funcionários mais solicitados | `LEFT JOIN` + `COUNT` + `SUM` (`COALESCE`) + `GROUP BY` + `ORDER BY` + `LIMIT` | `SessaoDAO.listarFuncionariosMaisSolicitados`, `SessaoDAO.listarServicosMaisSolicitados`, `RelatorioServicosEFuncionariosMaisSolicitados` |
 
 
 ## Mudanças no banco
 
 - Foi acrescentado o `SET NAMES utf8mb4` no início do script, para os acentos dos dados de teste não se corromperem.
-- Os atributos da tabela `sessao` (`data` e `horario`) foram unidos em um só atributo (`dataHora`) a fim de facilitar consultas e validações.
-- Adição de AUTO-INCREMENT em todos os atributos das tabelas.
+- Adição de `AUTO-INCREMENT` em todos os id's das tabelas no banco de dados, para facilitar os cadastros.
 
 
 ## Onde está cada requisito de orientação a objetos
