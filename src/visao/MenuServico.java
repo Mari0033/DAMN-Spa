@@ -32,7 +32,7 @@ public class MenuServico extends MenuCrud {
         servico.setValor(valor);
 
         dao.inserir(servico);
-        System.out.println("Serviço e habilitações cadastrados com sucesso.");
+        System.out.println("Serviço cadastrado com sucesso. Adicione habilitações no menu Funcionário.");
     }
 
     @Override
@@ -120,8 +120,7 @@ public class MenuServico extends MenuCrud {
     @Override
     protected void mostrarOpcoes() {
         super.mostrarOpcoes();
-        System.out.println("6 - Remover Habilitação");
-        System.out.println("7 - Buscar Funcionários Habilitados");
+        System.out.println("6 - Buscar Funcionários Habilitados");
     }
 
     @Override
